@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>FPV Toolkit — FPV Doctor, Blackbox O4 Tuner &amp; ELRS 4 Migrator</title>
+  <meta name="description" content="Açık kaynak FPV teşhis aracı: Betaflight diff all analizörü, DJI O4 Lite 100-350Hz jello Blackbox FFT tuner ve ELRS 4 + EdgeTX güvenli göç asistanı.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="skip">Ana içeriğe atla</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">FPV</span>
+        <div>
+          <p class="brand-title">FPV Toolkit</p>
+          <p class="brand-sub" data-i18n="tagline">2026 Açık Kaynak Uçuş Teşhis, Blackbox &amp; ELRS 4 Göç Paketi</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" id="lang-toggle" class="btn btn-secondary" aria-label="Dil değiştir: Türkçe / English">
+          <span id="lang-label">EN / TR</span>
+        </button>
+        <button type="button" id="theme-toggle" class="btn btn-secondary" aria-label="Renk temasını değiştir">
+          <span id="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-text" data-i18n="themeBtn">Tema</span>
+        </button>
+        <a class="btn btn-ghost" href="https://github.com/yagiz-eymen/fpv-toolkit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="intro-banner">
+      <h1 data-i18n="heroTitle">FPV Tezgah &amp; Saha Teşhis Merkezi</h1>
+      <p class="lead" data-i18n="heroDesc">
+        Tüm analizler %100 tarayıcınızda yerel çalışır; hiçbir uçuş logu, CLI yedeği veya EdgeTX SD kart dosyası sunucuya gönderilmez.
+      </p>
+    </section>
+
+    <div class="tabs-shell">
+      <div class="tablist" role="tablist" aria-label="FPV Toolkit Modülleri">
+        <button type="button" role="tab" id="tab-doctor" aria-selected="true" tabindex="0">
+          <span class="tab-code" aria-hidden="true">01</span>
+          <span data-i18n="tabDoctor">FPV Doctor &amp; Auto-Fixer</span>
+        </button>
+        <button type="button" role="tab" id="tab-blackbox" aria-selected="false" tabindex="-1">
+          <span class="tab-code" aria-hidden="true">02</span>
+          <span data-i18n="tabBlackbox">Blackbox &amp; O4 Lite Tuner</span>
+        </button>
+        <button type="button" role="tab" id="tab-migrator" aria-selected="false" tabindex="-1">
+          <span class="tab-code" aria-hidden="true">03</span>
+          <span data-i18n="tabMigrator">ELRS 4 &amp; EdgeTX Migrator</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: FPV DOCTOR -->
+      <div role="tabpanel" id="panel-doctor" aria-labelledby="tab-doctor" tabindex="0">
+        <div class="panel-surface">
+          <div class="panel-head">
+            <div>
+              <h2 data-i18n="docHeading">Betaflight diff all Analizörü, Avatar HD &amp; VTX Koruması</h2>
+              <p class="muted" data-i18n="docSub">2026.12.x GPS bug'ı, MPU6500 legacy, Avatar HD 39.44.18+ eksik OSD / 2S ~4.8V hatası ve PitMode denetimi.</p>
+            </div>
+            <div class="action-row">
+              <button type="button" id="btn-webserial" class="btn btn-primary" data-i18n="btnWebSerial">WebSerial ile FC Bağla</button>
+              <button type="button" id="btn-load-diff-sample" class="btn btn-secondary" data-i18n="btnLoadSample">Örnek Sorunlu Diff Yükle</button>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div class="card">
+              <label for="diff-input" class="field-label" data-i18n="diffLabel">Betaflight CLI `diff all` veya `status` çıktısı</label>
+              <span id="diff-hint" class="field-hint" data-i18n="diffHint">CLI sekmesinden kopyalayıp yapıştırın veya .txt dosyası seçin.</span>
+              <textarea id="diff-input" rows="12" aria-describedby="diff-hint" spellcheck="false" placeholder="# Betaflight / STM32F405 2026.12.0 ..."></textarea>
+
+              <div class="form-row-inline">
+                <label class="file-btn">
+                  <input type="file" id="diff-file" accept=".txt,.cfg,.log">
+                  <span data-i18n="uploadDiff">.txt Dosyası Seç</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="opt-avatar" checked>
+                  <span data-i18n="optAvatar">Avatar HD 39.44.18+</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="opt-2s">
+                  <span data-i18n="opt2s">2S (~4.8V Kontrolü)</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="opt-vtx">
+                  <span data-i18n="optVtx">VTX PitMode / Termal</span>
+                </label>
+              </div>
+
+              <button type="button" id="btn-analyze-diff" class="btn btn-primary btn-full" data-i18n="btnAnalyzeDiff">Teşhis Et &amp; Güvenli CLI Yaması Üret</button>
+            </div>
+
+            <div class="card">
+              <h3 data-i18n="armingTitle">Arming Disable Flags Çözümleyici</h3>
+              <label for="arming-input" class="field-label" data-i18n="armingLabel">Flag isimleri veya hex/sayısal maske (ör. RXLOSS THROTTLE veya 0x84)</label>
+              <div class="input-with-btn">
+                <input type="text" id="arming-input" value="RXLOSS CLI MSP" autocomplete="off">
+                <button type="button" id="btn-decode-arming" class="btn btn-secondary" data-i18n="btnDecode">Çözümle</button>
+              </div>
+              <div id="arming-results" class="stack-list" aria-live="polite"></div>
+
+              <hr class="divider">
+
+              <h3 data-i18n="flipTitle">60 sn Kalkışta Takla Önleme Kontrol Listesi</h3>
+              <div id="flip-checklist" class="checklist-box"></div>
+              <p id="flip-progress" class="muted small-note" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div id="doctor-output" class="results-area" hidden>
+            <div class="grid-two">
+              <div class="card">
+                <h3 data-i18n="findingsTitle">Teşhis Bulguları</h3>
+                <div id="doctor-issues" class="stack-list" aria-live="polite"></div>
+              </div>
+              <div class="card">
+                <div class="card-head-row">
+                  <h3 data-i18n="patchTitle">Güvenli CLI Yaması</h3>
+                  <button type="button" id="btn-copy-patch" class="btn btn-secondary btn-sm" data-i18n="btnCopy">Kopyala</button>
+                </div>
+                <pre class="code-block"><code id="doctor-patch"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="card usb-card">
+            <h3 data-i18n="usbTitle">Windows Zero-Zadig STM32 / VCP / DFU Sürücü Teşhisi</h3>
+            <p class="muted" data-i18n="usbDesc">Tarayıcı güvenlik kısıtı nedeniyle Windows PnP sürücü taraması yerel PowerShell/Python betiğiyle salt-okunur çalışır:</p>
+            <div class="input-with-btn">
+              <code class="inline-cmd" id="ps-cmd">powershell -ExecutionPolicy Bypass -File scripts/windows_zero_zadig_diag.ps1</code>
+              <button type="button" id="btn-copy-ps" class="btn btn-secondary btn-sm" data-i18n="btnCopy">Kopyala</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BLACKBOX & O4 LITE TUNER -->
+      <div role="tabpanel" id="panel-blackbox" aria-labelledby="tab-blackbox" hidden>
+        <div class="panel-surface">
+          <div class="panel-head">
+            <div>
+              <h2 data-i18n="bbHeading">Explainable Blackbox &amp; DJI O4 Lite Jello Analizörü</h2>
+              <p class="muted" data-i18n="bbSub">Tarayıcı içi Radix-2 FFT ile Gyro gürültüsü, D-term ısınması, propwash (20–100 Hz), bounceback ve O4 Lite jello (100–350 Hz) tespiti.</p>
+            </div>
+            <div class="action-row">
+              <label class="file-btn">
+                <input type="file" id="bb-file" accept=".csv,.bbl,.bfl,.txt">
+                <span data-i18n="uploadBb">.CSV / .BBL Yükle</span>
+              </label>
+              <select id="bb-synthetic-select" aria-label="Sentetik test logu profili">
+                <option value="o4_jello">Sentetik: DJI O4 Lite Jello (185 Hz)</option>
+                <option value="propwash">Sentetik: Propwash (52 Hz)</option>
+                <option value="dterm_hot">Sentetik: D-Term Isınma (290 Hz)</option>
+                <option value="bounceback">Sentetik: Stick Bounceback</option>
+                <option value="clean">Sentetik: Temiz Ayarlı Quad</option>
+              </select>
+              <button type="button" id="btn-run-synthetic" class="btn btn-primary" data-i18n="btnRunSynthetic">Analiz Et</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="bb-kpis">
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiJello">O4 Lite Jello (100–350 Hz)</span>
+              <strong class="kpi-value" id="kpi-jello">—</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiDterm">D-Term Isınma Riski</span>
+              <strong class="kpi-value" id="kpi-dterm">—</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiPropwash">Propwash (20–100 Hz)</span>
+              <strong class="kpi-value" id="kpi-propwash">—</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiBounce">Bounceback</span>
+              <strong class="kpi-value" id="kpi-bounce">—</strong>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div class="card">
+              <h3 data-i18n="spectrumTitle">Gyro &amp; D-Term FFT Spektrumu (0–500 Hz)</h3>
+              <figure>
+                <canvas id="fft-canvas" width="640" height="280" aria-label="Gyro ve D-Term frekans spektrum grafiği"></canvas>
+                <figcaption class="muted small-note" data-i18n="spectrumCaption">
+                  Sarı bant: Propwash (20–100 Hz) • Kırmızı/Turuncu bant: DJI O4 Lite Jello (100–350 Hz)
+                </figcaption>
+              </figure>
+              <div id="bb-findings" class="stack-list" aria-live="polite"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head-row">
+                <h3 data-i18n="bbCliTitle">Güvenli Sınırlandırılmış (Guardrailed) PID/Filtre CLI</h3>
+                <button type="button" id="btn-copy-bb" class="btn btn-secondary btn-sm" data-i18n="btnCopy">Kopyala</button>
+              </div>
+              <pre class="code-block"><code id="bb-cli-output"># Analiz bekleniyor...</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ELRS 4 & EDGETX MIGRATOR -->
+      <div role="tabpanel" id="panel-migrator" aria-labelledby="tab-migrator" hidden>
+        <div class="panel-surface">
+          <div class="panel-head">
+            <div>
+              <h2 data-i18n="migHeading">ELRS 4 &amp; EdgeTX Güvenli Göç Asistanı</h2>
+              <p class="muted" data-i18n="migSub">EdgeTX SD kart (`MODELS/*.yml`), `model_id` çakışmaları, BNF `tlm_ratio`, Lua sürüm kilidi ve donanım uyumluluğu.</p>
+            </div>
+            <div class="action-row">
+              <label class="file-btn">
+                <input type="file" id="edgetx-folder" webkitdirectory directory multiple>
+                <span data-i18n="selectSdFolder">EdgeTX SD Klasörü Seç</span>
+              </label>
+              <button type="button" id="btn-load-sd-sample" class="btn btn-secondary" data-i18n="btnLoadSdSample">Örnek SD Kart Yükle</button>
+              <button type="button" id="btn-download-zip" class="btn btn-primary" disabled data-i18n="btnDownloadZip">.ZIP Tam Yedek İndir</button>
+            </div>
+          </div>
+
+          <div class="card migration-bar">
+            <label for="target-elrs" class="field-label" data-i18n="targetElrsLabel">Hedef ExpressLRS Sürümü:</label>
+            <select id="target-elrs">
+              <option value="4.2.0" selected>ExpressLRS 4.2.0 (Önerilen / Güncel)</option>
+              <option value="4.0.0">ExpressLRS 4.0.0</option>
+              <option value="3.5.3">ExpressLRS 3.5.3 (Legacy SPI uyumlu)</option>
+            </select>
+            <span id="lua-status-badge" class="badge badge-info">—</span>
+            <span id="lua-status-text" class="muted"></span>
+          </div>
+
+          <div class="grid-two">
+            <div class="card">
+              <h3 data-i18n="modelsTableTitle">Taranan Modeller &amp; `model_id` Haritası</h3>
+              <div tabindex="0" role="region" aria-labelledby="models-cap" class="table-wrapper">
+                <table>
+                  <caption id="models-cap" data-i18n="modelsCap">EdgeTX model listesi ve ELRS Model Match ID durumu</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="colModel">Model</th>
+                      <th scope="col">model_id</th>
+                      <th scope="col">tlm_ratio</th>
+                      <th scope="col" data-i18n="colOrder">Kanal</th>
+                    </tr>
+                  </thead>
+                  <tbody id="models-tbody">
+                    <tr><td colspan="4" class="muted" data-i18n="noSdLoaded">Henüz SD kart veya örnek yüklenmedi.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 data-i18n="migIssuesTitle">Göç Riskleri &amp; Uyarılar</h3>
+              <div id="migrator-issues" class="stack-list" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head-row">
+              <h3 data-i18n="hwDbTitle">ELRS 4 Donanım Uyumluluk Veritabanı</h3>
+              <input type="search" id="hw-search" aria-label="ELRS 4 donanım ara" placeholder="LiteRadio, SPI, Pocket, GX12, T15...">
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="hw-cap" class="table-wrapper">
+              <table>
+                <caption id="hw-cap" data-i18n="hwCap">Kumanda, dahili modül ve alıcı ELRS 4.x uyumluluk listesi</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="colDevice">Donanım</th>
+                    <th scope="col">MCU / Link</th>
+                    <th scope="col" data-i18n="colStatus">Durum</th>
+                    <th scope="col">Lua</th>
+                    <th scope="col" data-i18n="colNotes">Notlar</th>
+                  </tr>
+                </thead>
+                <tbody id="hw-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer container">
+    <p>
+      <strong>FPV Toolkit</strong> (MIT License) • Yağız Eymen Yanık •
+      <span data-i18n="footerSafety">Uyarı: Tüm CLI değişikliklerini uygulamadan önce <code>diff all</code> yedeği alın ve masaüstü testlerinde pervaneleri sökün.</span>
+    </p>
+  </footer>
+
+  <div id="toast-live" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fpv-toolkit"
+version = "0.1.0"
+description = "Open-source FPV diagnostics, explainable Blackbox/O4 Lite jello tuner, and ELRS 4 + EdgeTX safe migration toolkit."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+  {name = "Yağız Eymen Yanık", email = "yey122489@gmail.com"}
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+fpv-toolkit = "fpv_toolkit.cli:main"
+fpv-doctor = "fpv_toolkit.cli:doctor_main"
+blackbox-tuner = "fpv_toolkit.cli:blackbox_main"
+elrs-edgetx-migrator = "fpv_toolkit.cli:migrator_main"
+
+[tool.setuptools.packages.find]
+include = ["fpv_toolkit*"]

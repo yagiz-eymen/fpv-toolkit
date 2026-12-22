@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / OS / IDE
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Backups / temporary outputs
+*.zip
+*.log
+/tmp/
