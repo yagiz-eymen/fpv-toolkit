@@ -1,6 +1,6 @@
 # Günlük FPV Sorun & Çözüm Raporu (2026-12-27)
 
-- **Üretim zamanı (UTC):** `2026-12-27T08:44:05Z`
+- **Üretim zamanı (UTC):** `2026-12-27T08:46:05Z`
 - **Taranan toplam öğe:** `42`
 - **Çözüm eşleşen vaka sayısı:** `5`
 - **Aktif kaynaklar:** intofpv_rss (10), oscarliang_rss (10), bf_releases (10), elrs_releases (10), bf_issues (2), elrs_issues (0)
