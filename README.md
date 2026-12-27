@@ -74,5 +74,17 @@ node --test tests/web_engines.test.mjs
 
 ---
 
+## Bulut Otomasyonu & Google Drive Senkronizasyonu (Bilgisayar Kapalıyken Çalışır)
+
+- **GitHub Actions Günlük Tarayıcı (`.github/workflows/daily-fpv-scout.yml`):** Her gün `07:00 UTC` (`10:00 Europe/Istanbul`) tarihinde IntoFPV RSS, Oscar Liang RSS, Betaflight/ExpressLRS sürümleri & açık issue'ları ve (erişilebilirse) Reddit akışını düşük kota sınırlarıyla (`max-items=5`) tarar. Eşleşen vakaları `reports/latest.md`, `reports/latest.json` ve `reports/daily/YYYY-MM-DD.md` dosyalarına yazar ve GitHub Actions Summary sekmesinde yayınlar.
+- **Google Drive Yedeği & Apps Script Senkronu:** `scripts/google_apps_script_drive_sync.gs` betiği, GitHub'daki `reports/latest.md` çıktısını her sabah bilgisayar kapalıyken bile doğrudan Google Drive klasörünüze (`FPV-Toolkit-Cloud-Automation`) aktarır (GitHub'a hiçbir OAuth sırrı koymaya gerek kalmaz).
+- **Yerel Komut:**
+```bash
+python -m fpv_toolkit.cli scout --out-dir reports --max-items 5
+```
+- **Opsiyonel Düşük Kotalı AI Notu:** `GEMINI_API_KEY` tanımlanırsa `--use-gemini` ile en fazla 3 vakaya kısa Türkçe not eklenir (`gemini-2.5-flash-lite`, `maxOutputTokens: 220`); anahtar yoksa tamamen deterministik/ücretsiz çalışır.
+
+---
+
 ## Güvenlik Notu
 Bu araç yalnızca teşhis ve öneri amaçlıdır. Üretilen Betaflight CLI yamalarını uygulamadan önce daima `diff all` yedeği alın, tezgah/USB testlerinde pervaneleri sökün ve değişiklik sonrası kısa bir hover testiyle motor sıcaklıklarını doğrulayın.

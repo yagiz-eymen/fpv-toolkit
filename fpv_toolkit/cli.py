@@ -15,6 +15,7 @@ from .blackbox import (
     parse_blackbox_file,
     parse_blackbox_text,
 )
+from .cloud_scout import run_daily_scout
 from .doctor import FLIP_OVER_CHECKLIST, analyze_diff, decode_arming_flags, scan_windows_usb_drivers
 from .migrator import (
     audit_edgetx_sd,
@@ -178,6 +179,34 @@ def _cmd_migrator(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_scout(args: argparse.Namespace) -> int:
+    report = run_daily_scout(
+        out_dir=args.out_dir,
+        max_items=args.max_items,
+        offline_sample=args.offline_sample,
+        use_gemini=args.use_gemini,
+    )
+    if args.json:
+        payload = {
+            "generated_utc": report.generated_utc,
+            "total_fetched": report.total_fetched,
+            "sources_ok": report.sources_ok,
+            "skipped_sources": report.skipped_sources,
+            "solved_count": len(report.solved_cases),
+            "solved_cases": [c.__dict__ for c in report.solved_cases],
+        }
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+
+    print(
+        f"Gunluk FPV Scout tamamlandi: {report.total_fetched} oge tarandi, "
+        f"{len(report.solved_cases)} vaka eslesti -> {Path(args.out_dir) / 'latest.md'}"
+    )
+    for idx, case in enumerate(report.solved_cases, start=1):
+        print(f"  {idx}. [{case.rule_id} / {case.tool_name}] {case.title} ({case.url})")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="fpv-toolkit",
@@ -223,6 +252,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_mig.add_argument("--lua-file", help="Yerel .lua dosyasından kur")
     p_mig.add_argument("--json", action="store_true", help="JSON çıktı üret")
     p_mig.set_defaults(func=_cmd_migrator)
+
+    # Cloud Scout
+    p_scout = sub.add_parser("scout", help="Düşük kotalı günlük FPV sorun & çözüm bulucu")
+    p_scout.add_argument("--out-dir", default="reports", help="Çıktı klasörü (varsayılan: reports)")
+    p_scout.add_argument("--max-items", type=int, default=5, help="Günlük en fazla çözümlenecek vaka sayısı")
+    p_scout.add_argument("--offline-sample", action="store_true", help="Test için çevrimdışı örnek akış kullan")
+    p_scout.add_argument("--use-gemini", action="store_true", help="GEMINI_API_KEY varsa opsiyonel kısa AI notu ekle")
+    p_scout.add_argument("--json", action="store_true", help="JSON çıktı üret")
+    p_scout.set_defaults(func=_cmd_scout)
 
     return parser
 

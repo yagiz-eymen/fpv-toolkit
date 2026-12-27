@@ -1,0 +1,39 @@
+name: Daily FPV Cloud Scout
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-scout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run low-quota daily FPV problem scout
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m fpv_toolkit.cli scout --out-dir reports --max-items 5
+
+      - name: Publish summary to Actions UI
+        run: cat reports/latest.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit updated daily reports
+        run: |
+          if [ -n "$(git status --porcelain reports/)" ]; then
+            git config user.name "Yağız Eymen Yanık"
+            git config user.email "yey122489@gmail.com"
+            git add reports/
+            git commit -m "chore(scout): update daily FPV problem & solution report"
+            git push
+          else
+            echo "No changes in reports/"
+          fi
