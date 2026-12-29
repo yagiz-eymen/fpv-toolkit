@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-28T08:24:28Z",
-  "total_fetched": 33,
+  "generated_utc": "2026-12-29T08:03:59Z",
+  "total_fetched": 43,
   "solved_cases": [
     {
       "source": "bf_releases",
@@ -65,27 +65,27 @@
       "ai_note_tr": ""
     },
     {
-      "source": "bf_releases",
-      "title": "2026.12.2",
-      "url": "https://github.com/betaflight/betaflight/releases/tag/2026.12.2",
-      "published": "2026-12-10T20:02:06Z",
-      "rule_id": "BF_2026_GPS_BUG",
-      "tool_name": "fpv-doctor",
-      "score": 12,
-      "diagnosis_tr": "Betaflight GPS / 2026.12.x çökme veya GPS Rescue yapılandırma riski tespit edildi. `fpv-doctor` ile `diff all` kontrolü yapılıp yamalı sürüm doğrulanmalı.",
+      "source": "intofpv_rss",
+      "title": "DJO O4 Pro / Lite Camera Switch",
+      "url": "https://intofpv.com/t-djo-o4-pro-lite-camera-switch",
+      "published": "Mon, 28 Dec 2026 18:43:33 +0000",
+      "rule_id": "O4_LITE_JELLO",
+      "tool_name": "blackbox-tuner",
+      "score": 13,
+      "diagnosis_tr": "DJI O4 Lite 100–350 Hz jello/titreşim bandı şüphesi. Fiziksel izolasyon (TPU/silikon + ND8/16, 1/100 shutter) ve Blackbox FFT notch ayarı gerekir.",
       "cli_or_steps": [
-        "python -m fpv_toolkit.cli doctor --diff-file diff_all.txt",
-        "# Yamalı Betaflight hotfix sürümüne geçin; testte geçici olarak: feature -GPS"
+        "python -m fpv_toolkit.cli blackbox --log-file flight.csv",
+        "# TPU yumuşak montaj + ND8/ND16 filtre (1/100–1/120 shutter) + guardrailed dyn_notch ayarı"
       ],
-      "draft_reply_en": "Heads up on Betaflight 2026.12.x GPS setups: make sure you are on the patched point release and keep a `diff all` backup before changing UART/GPS settings. You can quickly sanity-check your `diff all` locally in the browser with FPV Doctor (https://yagiz-eymen.github.io/fpv-toolkit/, MIT repo: https://github.com/yagiz-eymen/fpv-toolkit).",
+      "draft_reply_en": "O4 Lite jello typically lives in the 100–350 Hz vibration band. Soft-mounting the camera plus an ND filter (1/100–1/120 shutter) addresses it physically, and Blackbox FFT helps dial in `dyn_notch_min_hz`/`max_hz`. You can run a local in-browser FFT check (zero uploads) here: https://yagiz-eymen.github.io/fpv-toolkit/ (MIT: https://github.com/yagiz-eymen/fpv-toolkit).",
       "ai_note_tr": ""
     }
   ],
   "skipped_sources": [
-    "intofpv_rss: not well-formed (invalid token): line 1, column 140",
     "reddit_rss: HTTP Error 404: Not Found"
   ],
   "sources_ok": [
+    "intofpv_rss (10)",
     "oscarliang_rss (10)",
     "bf_releases (10)",
     "elrs_releases (10)",

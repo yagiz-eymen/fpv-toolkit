@@ -1,10 +1,10 @@
-# Günlük FPV Sorun & Çözüm Raporu (2026-12-28)
+# Günlük FPV Sorun & Çözüm Raporu (2026-12-29)
 
-- **Üretim zamanı (UTC):** `2026-12-28T08:24:28Z`
-- **Taranan toplam öğe:** `33`
+- **Üretim zamanı (UTC):** `2026-12-29T08:03:59Z`
+- **Taranan toplam öğe:** `43`
 - **Çözüm eşleşen vaka sayısı:** `5`
-- **Aktif kaynaklar:** oscarliang_rss (10), bf_releases (10), elrs_releases (10), bf_issues (2), elrs_issues (1)
-- **Atlanan / engellenen kaynaklar:** intofpv_rss: not well-formed (invalid token): line 1, column 140; reddit_rss: HTTP Error 404: Not Found
+- **Aktif kaynaklar:** intofpv_rss (10), oscarliang_rss (10), bf_releases (10), elrs_releases (10), bf_issues (2), elrs_issues (1)
+- **Atlanan / engellenen kaynaklar:** reddit_rss: HTTP Error 404: Not Found
 
 ---
 
@@ -54,17 +54,17 @@ python -m fpv_toolkit.cli migrator --check-hw "LiteRadio 3 Pro"
 - **Topluluk Taslak Yanıtı (EN):**
   > Tracking this release for `fpv-toolkit` rule and compatibility updates — always back up `diff all` and EdgeTX `MODELS/*.yml` before upgrading.
 
-## 5. 2026.12.2
-- **Kaynak:** `bf_releases` | **Kural:** `BF_2026_GPS_BUG` | **Araç:** `fpv-doctor` | **Skor:** `12`
-- **Bağlantı:** https://github.com/betaflight/betaflight/releases/tag/2026.12.2
-- **Teşhis (TR):** Betaflight GPS / 2026.12.x çökme veya GPS Rescue yapılandırma riski tespit edildi. `fpv-doctor` ile `diff all` kontrolü yapılıp yamalı sürüm doğrulanmalı.
+## 5. DJO O4 Pro / Lite Camera Switch
+- **Kaynak:** `intofpv_rss` | **Kural:** `O4_LITE_JELLO` | **Araç:** `blackbox-tuner` | **Skor:** `13`
+- **Bağlantı:** https://intofpv.com/t-djo-o4-pro-lite-camera-switch
+- **Teşhis (TR):** DJI O4 Lite 100–350 Hz jello/titreşim bandı şüphesi. Fiziksel izolasyon (TPU/silikon + ND8/16, 1/100 shutter) ve Blackbox FFT notch ayarı gerekir.
 - **Önerilen CLI / Adımlar:**
 ```text
-python -m fpv_toolkit.cli doctor --diff-file diff_all.txt
-# Yamalı Betaflight hotfix sürümüne geçin; testte geçici olarak: feature -GPS
+python -m fpv_toolkit.cli blackbox --log-file flight.csv
+# TPU yumuşak montaj + ND8/ND16 filtre (1/100–1/120 shutter) + guardrailed dyn_notch ayarı
 ```
 - **Topluluk Taslak Yanıtı (EN):**
-  > Heads up on Betaflight 2026.12.x GPS setups: make sure you are on the patched point release and keep a `diff all` backup before changing UART/GPS settings. You can quickly sanity-check your `diff all` locally in the browser with FPV Doctor (https://yagiz-eymen.github.io/fpv-toolkit/, MIT repo: https://github.com/yagiz-eymen/fpv-toolkit).
+  > O4 Lite jello typically lives in the 100–350 Hz vibration band. Soft-mounting the camera plus an ND filter (1/100–1/120 shutter) addresses it physically, and Blackbox FFT helps dial in `dyn_notch_min_hz`/`max_hz`. You can run a local in-browser FFT check (zero uploads) here: https://yagiz-eymen.github.io/fpv-toolkit/ (MIT: https://github.com/yagiz-eymen/fpv-toolkit).
 
 ---
 Web UI: https://yagiz-eymen.github.io/fpv-toolkit/ • GitHub: https://github.com/yagiz-eymen/fpv-toolkit
