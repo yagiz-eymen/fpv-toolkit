@@ -1,7 +1,27 @@
 {
-  "generated_utc": "2026-12-29T08:03:59Z",
-  "total_fetched": 43,
+  "generated_utc": "2026-12-30T07:58:55Z",
+  "total_fetched": 44,
   "solved_cases": [
+    {
+      "source": "intofpv_rss",
+      "title": "Avatar mini 1S Lite, No OSD",
+      "url": "https://intofpv.com/t-avatar-mini-1s-lite-no-osd",
+      "published": "Tue, 29 Dec 2026 19:09:36 +0000",
+      "rule_id": "AVATAR_OSD_VOLT",
+      "tool_name": "fpv-doctor",
+      "score": 17,
+      "diagnosis_tr": "Walksnail / Avatar HD (39.44.18+) eksik MSP DisplayPort OSD, canvas (`53x20`) veya 2S ~4.8V voltaj okuma sorunu.",
+      "cli_or_steps": [
+        "feature OSD",
+        "set osd_displayport_device = MSP",
+        "set vcd_video_system = HD",
+        "set osd_canvas_width = 53",
+        "set osd_canvas_height = 20",
+        "set voltage_meter_source = ADC"
+      ],
+      "draft_reply_en": "On Avatar HD 39.44.18+, missing Betaflight OSD or ~4.8V readings usually come from missing MSP DisplayPort settings (`osd_displayport_device = MSP`, `vcd_video_system = HD`, `53x20` canvas) or non-ADC voltage metering. I built a free local browser tool that generates the exact CLI patch from your `diff all`: https://yagiz-eymen.github.io/fpv-toolkit/ (source: https://github.com/yagiz-eymen/fpv-toolkit).",
+      "ai_note_tr": ""
+    },
     {
       "source": "bf_releases",
       "title": "2026.6.0-rc1",
@@ -63,22 +83,6 @@
       ],
       "draft_reply_en": "Tracking this release for `fpv-toolkit` rule and compatibility updates — always back up `diff all` and EdgeTX `MODELS/*.yml` before upgrading.",
       "ai_note_tr": ""
-    },
-    {
-      "source": "intofpv_rss",
-      "title": "DJO O4 Pro / Lite Camera Switch",
-      "url": "https://intofpv.com/t-djo-o4-pro-lite-camera-switch",
-      "published": "Mon, 28 Dec 2026 18:43:33 +0000",
-      "rule_id": "O4_LITE_JELLO",
-      "tool_name": "blackbox-tuner",
-      "score": 13,
-      "diagnosis_tr": "DJI O4 Lite 100–350 Hz jello/titreşim bandı şüphesi. Fiziksel izolasyon (TPU/silikon + ND8/16, 1/100 shutter) ve Blackbox FFT notch ayarı gerekir.",
-      "cli_or_steps": [
-        "python -m fpv_toolkit.cli blackbox --log-file flight.csv",
-        "# TPU yumuşak montaj + ND8/ND16 filtre (1/100–1/120 shutter) + guardrailed dyn_notch ayarı"
-      ],
-      "draft_reply_en": "O4 Lite jello typically lives in the 100–350 Hz vibration band. Soft-mounting the camera plus an ND filter (1/100–1/120 shutter) addresses it physically, and Blackbox FFT helps dial in `dyn_notch_min_hz`/`max_hz`. You can run a local in-browser FFT check (zero uploads) here: https://yagiz-eymen.github.io/fpv-toolkit/ (MIT: https://github.com/yagiz-eymen/fpv-toolkit).",
-      "ai_note_tr": ""
     }
   ],
   "skipped_sources": [
@@ -89,7 +93,7 @@
     "oscarliang_rss (10)",
     "bf_releases (10)",
     "elrs_releases (10)",
-    "bf_issues (2)",
+    "bf_issues (3)",
     "elrs_issues (1)"
   ]
 }
