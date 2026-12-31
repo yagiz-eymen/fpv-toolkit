@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-30T07:58:55Z",
-  "total_fetched": 44,
+  "generated_utc": "2026-12-31T08:02:14Z",
+  "total_fetched": 45,
   "solved_cases": [
     {
       "source": "intofpv_rss",
@@ -20,6 +20,22 @@
         "set voltage_meter_source = ADC"
       ],
       "draft_reply_en": "On Avatar HD 39.44.18+, missing Betaflight OSD or ~4.8V readings usually come from missing MSP DisplayPort settings (`osd_displayport_device = MSP`, `vcd_video_system = HD`, `53x20` canvas) or non-ADC voltage metering. I built a free local browser tool that generates the exact CLI patch from your `diff all`: https://yagiz-eymen.github.io/fpv-toolkit/ (source: https://github.com/yagiz-eymen/fpv-toolkit).",
+      "ai_note_tr": ""
+    },
+    {
+      "source": "elrs_issues",
+      "title": "Interference Backpack ecosystem",
+      "url": "https://github.com/ExpressLRS/ExpressLRS/issues/3944",
+      "published": "2026-12-31T02:55:22Z",
+      "rule_id": "ELRS4_EDGETX_MIGRATION",
+      "tool_name": "elrs-edgetx-migrator",
+      "score": 16,
+      "diagnosis_tr": "ELRS 4 / EdgeTX geçiş, Lua script sürüm kilidi (`loading channel`), SPI/1MB donanım uyumsuzluğu veya `model_id` / `tlm_ratio` sorunu.",
+      "cli_or_steps": [
+        "python -m fpv_toolkit.cli migrator --sd-root E:\\ --backup --target-elrs 4.2.0",
+        "python -m fpv_toolkit.cli migrator --check-hw \"LiteRadio 3 Pro\""
+      ],
+      "draft_reply_en": "Before jumping to ELRS 4.x, double-check SPI/1MB flash limits, back up EdgeTX `MODELS/*.yml`, and verify your `/SCRIPTS/TOOLS/` Lua script matches the TX major version (mismatched V3/V4 Lua causes 'loading channel' hangs). I put together a local browser/CLI migrator with `.zip` backup, `model_id` collision detection, and a compatibility table: https://yagiz-eymen.github.io/fpv-toolkit/ (https://github.com/yagiz-eymen/fpv-toolkit).",
       "ai_note_tr": ""
     },
     {
@@ -68,21 +84,6 @@
       ],
       "draft_reply_en": "Before jumping to ELRS 4.x, double-check SPI/1MB flash limits, back up EdgeTX `MODELS/*.yml`, and verify your `/SCRIPTS/TOOLS/` Lua script matches the TX major version (mismatched V3/V4 Lua causes 'loading channel' hangs). I put together a local browser/CLI migrator with `.zip` backup, `model_id` collision detection, and a compatibility table: https://yagiz-eymen.github.io/fpv-toolkit/ (https://github.com/yagiz-eymen/fpv-toolkit).",
       "ai_note_tr": ""
-    },
-    {
-      "source": "elrs_releases",
-      "title": "ExpressLRS 4.0.0-RC2",
-      "url": "https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.0.0-RC2",
-      "published": "2025-12-23T12:57:22Z",
-      "rule_id": "FIRMWARE_RELEASE_WATCH",
-      "tool_name": "fpv-toolkit",
-      "score": 14,
-      "diagnosis_tr": "Yeni Betaflight veya ExpressLRS sürüm duyurusu — `fpv-toolkit` kural tablosu ve uyumluluk veritabanı için takip edilmeli.",
-      "cli_or_steps": [
-        "# Release notlarını inceleyip gerekirse fpv_toolkit/doctor/rules.py veya compatibility.py güncelleyin."
-      ],
-      "draft_reply_en": "Tracking this release for `fpv-toolkit` rule and compatibility updates — always back up `diff all` and EdgeTX `MODELS/*.yml` before upgrading.",
-      "ai_note_tr": ""
     }
   ],
   "skipped_sources": [
@@ -94,6 +95,6 @@
     "bf_releases (10)",
     "elrs_releases (10)",
     "bf_issues (3)",
-    "elrs_issues (1)"
+    "elrs_issues (2)"
   ]
 }
