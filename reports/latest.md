@@ -1,9 +1,9 @@
-# Günlük FPV Sorun & Çözüm Raporu (2027-01-01)
+# Günlük FPV Sorun & Çözüm Raporu (2027-01-02)
 
-- **Üretim zamanı (UTC):** `2027-01-01T08:05:48Z`
-- **Taranan toplam öğe:** `42`
+- **Üretim zamanı (UTC):** `2027-01-02T07:45:28Z`
+- **Taranan toplam öğe:** `43`
 - **Çözüm eşleşen vaka sayısı:** `5`
-- **Aktif kaynaklar:** intofpv_rss (10), oscarliang_rss (10), bf_releases (10), elrs_releases (10), bf_issues (0), elrs_issues (2)
+- **Aktif kaynaklar:** intofpv_rss (10), oscarliang_rss (10), bf_releases (10), elrs_releases (10), bf_issues (1), elrs_issues (2)
 - **Atlanan / engellenen kaynaklar:** reddit_rss: HTTP Error 404: Not Found
 
 ---
